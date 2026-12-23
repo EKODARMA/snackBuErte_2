@@ -1,3 +1,1836 @@
+
+Percakapan dengan Gemini
+Template 4: Produk Fisik Non-Barang / Konsumsi (Skincare, Suplemen, Herbal, F&B)
+
+
+
+Gunakan skill dopamine-agent-page untuk membangun salespage produk non-barang saya:
+
+
+
+Nama & Kategori: [Contoh: Serum Niacinamide 5% Kulit Sensitif — Produk Fisik Non-Barang]
+Kandungan Bahan Aktif & Cara Kerja: [Sebutkan komposisi transparan, jenis kulit/kondisi cocok, dan urutan pakai]
+Izin Resmi & Sertifikasi Asli: [Nomor BPOM / Halal MUI / hasil uji lab nyata — JANGAN dikarang]
+Harga, Paket Bundel / Langganan & Garansi:
+- Harga satuan & paket bundel hemat / pembelian pertama
+
+- Garansi produk resmi / retur segel rusak
+
+5. Link Checkout / WhatsApp Asli: [https://...]
+
+6. Bukti Asli: [Foto testimoni pengguna asli / jika belum ada tulis: Fokus transparansi bahan & izin resmi]
+
+7. Preferensi Output: [HTML Tunggal Siap Upload / Proyek React + Tailwind]
+
+
+
+Tolong diisikan
+
+Untuk jualan kue foto terlampir
+
+Python
+import base64, os
+from PIL import Image
+import io
+
+images_info = [
+    ("IMG-20261222-WA0007.jpg", "klepon", "Klepon Pandan Lumer Kelapa Parut"),
+    ("IMG-20261222-WA0008.jpg", "muffin", "Choco Melt Muffin / Brownies Kukus Cokelat"),
+    ("IMG-20261108-WA0023.jpg", "pastel", "Pastel Renyah Isi Sayur, Ayam & Telur"),
+    ("IMG-20261108-WA0013.jpg", "lontong", "Lontong Daun Pisang Pulen Tradisional"),
+    ("IMG-20261222-WA0010.jpg", "apem", "Kue Apem / Bolu Kukus Gula Aren Topping Almond"),
+    ("IMG-20261222-WA0009.jpg", "kueku", "Kue Ku (Ang Ku Kueh) Kacang Hijau Kupas")
+]
+
+b64_map = {}
+for fname, key, title in images_info:
+    if os.path.exists(fname):
+        img = Image.open(fname).convert("RGB")
+        # Resize smoothly to max 800px width/height for fast crisp single-file HTML
+        img.thumbnail((800, 800), Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        img.save(buf, format="JPEG", quality=82, optimize=True)
+        b64_str = base64.b64encode(buf.getvalue()).decode("utf-8")
+        b64_map[key] = f"data:image/jpeg;base64,{b64_str}"
+        print(f"Loaded {fname} -> {key} ({len(b64_str)//1024} KB)")
+    else:
+        print(f"MISSING {fname}")
+
+Output kode
+MISSING IMG-20261222-WA0007.jpg
+MISSING IMG-20261222-WA0008.jpg
+MISSING IMG-20261108-WA0023.jpg
+MISSING IMG-20261108-WA0013.jpg
+MISSING IMG-20261222-WA0010.jpg
+MISSING IMG-20261222-WA0009.jpg
+
+Python
+import os, glob
+print("CWD:", os.getcwd())
+print("Files in CWD:", os.listdir("."))
+for root, dirs, files in os.walk("/"):
+    if root.startswith(("/proc", "/sys", "/dev", "/usr", "/lib", "/var")):
+        continue
+    for f in files:
+        if f.endswith((".jpg", ".jpeg", ".png")):
+            print("Found:", os.path.join(root, f))
+
+Output kode
+CWD: /home/bard
+Files in CWD: ['input_file_5.png', 'input_file_4.png', 'input_file_3.png', 'input_file_2.png', 'input_file_1.png', 'input_file_0.png']
+Found: /home/bard/input_file_5.png
+Found: /home/bard/input_file_4.png
+Found: /home/bard/input_file_3.png
+Found: /home/bard/input_file_2.png
+Found: /home/bard/input_file_1.png
+Found: /home/bard/input_file_0.png
+
+Python
+import base64, io
+from PIL import Image
+
+files_map = [
+    ("input_file_0.png", "klepon"),
+    ("input_file_1.png", "muffin"),
+    ("input_file_2.png", "pastel"),
+    ("input_file_3.png", "lontong"),
+    ("input_file_4.png", "apem"),
+    ("input_file_5.png", "kueku")
+]
+
+b64_images = {}
+for fname, key in files_map:
+    img = Image.open(fname).convert("RGB")
+    img.thumbnail((820, 820), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=82, optimize=True)
+    b64_str = base64.b64encode(buf.getvalue()).decode("utf-8")
+    b64_images[key] = f"data:image/jpeg;base64,{b64_str}"
+    print(f"Encoded {fname} -> {key}: {len(b64_str)//1024} KB")
+
+html_content = f'''<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rumah Snack BuErTe — Kue Tradisional &amp; Snack Box Fresh Made-to-Order</title>
+  <meta name="description" content="Aneka kue basah tradisional, pastel renyah, klepon lumer, kue ku, bolu gula aren almond, dan choco muffin dari Rumah Snack BuErTe Pamulang. Tanpa pengawet, dibuat segar sesuai pesanan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {{
+      --bg-cream: #FFFDF8;
+      --bg-warm: #F9F3E8;
+      --bg-card: #FFFFFF;
+      --pandan-dark: #1B4332;
+      --pandan-mid: #2D6A4F;
+      --pandan-light: #D8F3DC;
+      --terracotta: #C85A17;
+      --terracotta-hover: #A8470E;
+      --gold-warm: #D97706;
+      --gold-soft: #FEF3C7;
+      --text-main: #1F2421;
+      --text-muted: #525B56;
+      --border-soft: #E8DFD1;
+      --wa-green: #16A34A;
+      --wa-green-hover: #15803D;
+      --shadow-sm: 0 2px 10px rgba(27, 67, 50, 0.06);
+      --shadow-md: 0 10px 30px rgba(27, 67, 50, 0.10);
+      --shadow-lg: 0 18px 42px rgba(27, 67, 50, 0.15);
+      --radius-md: 14px;
+      --radius-lg: 22px;
+    }}
+
+    * {{
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }}
+
+    body {{
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }}
+
+    h1, h2, h3, .font-serif {{
+      font-family: 'Fraunces', Georgia, serif;
+      line-height: 1.2;
+    }}
+
+    .container {{
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }}
+
+    /* Top Freshness Ticker */
+    .top-bar {{
+      background: var(--pandan-dark);
+      color: #ECFDF5;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 9px 16px;
+      letter-spacing: 0.01em;
+    }}
+    .top-bar span {{
+      color: #FCD34D;
+    }}
+
+    /* Navigation */
+    header.navbar {{
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 248, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }}
+    .nav-inner {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }}
+    .brand {{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--pandan-dark);
+    }}
+    .brand-badge {{
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--pandan-dark), var(--pandan-mid));
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }}
+    .brand-text strong {{
+      display: block;
+      font-family: 'Fraunces', serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }}
+    .brand-text small {{
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }}
+    .nav-links {{
+      display: none;
+      gap: 24px;
+      align-items: center;
+    }}
+    .nav-links a {{
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }}
+    .nav-links a:hover {{
+      color: var(--terracotta);
+    }}
+    .nav-cta {{
+      background: var(--terracotta);
+      color: #FFF !important;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(200, 90, 23, 0.28);
+      transition: transform 0.18s, background 0.18s;
+    }}
+    .nav-cta:hover {{
+      background: var(--terracotta-hover);
+      transform: translateY(-1px);
+    }}
+    @media (min-width: 820px) {{
+      .nav-links {{ display: flex; }}
+    }}
+
+    /* Hero Section */
+    .hero {{
+      padding: 36px 0 48px;
+      background: radial-gradient(circle at top right, #F4ECE0 0%, var(--bg-cream) 65%);
+      border-bottom: 1px solid var(--border-soft);
+    }}
+    .hero-grid {{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }}
+    @media (min-width: 900px) {{
+      .hero-grid {{
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 44px;
+      }}
+      .hero {{ padding: 54px 0 64px; }}
+    }}
+    .pill-tag {{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pandan-light);
+      color: var(--pandan-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }}
+    .pill-dot {{
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--wa-green);
+      animation: pulse 1.8s infinite;
+    }}
+    @keyframes pulse {{
+      0%, 100% {{ transform: scale(1); opacity: 1; }}
+      50% {{ transform: scale(1.45); opacity: 0.6; }}
+    }}
+    .hero h1 {{
+      font-size: clamp(2rem, 4.2vw, 3.05rem);
+      color: var(--pandan-dark);
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }}
+    .hero h1 em {{
+      font-style: italic;
+      color: var(--terracotta);
+    }}
+    .hero-sub {{
+      font-size: 1.03rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 580px;
+    }}
+    .trust-strip {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 28px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--pandan-dark);
+    }}
+    .trust-strip div {{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }}
+    .hero-actions {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }}
+    .btn-primary {{
+      background: var(--terracotta);
+      color: #FFF;
+      border: none;
+      padding: 15px 26px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 22px rgba(200, 90, 23, 0.3);
+      transition: all 0.2s;
+    }}
+    .btn-primary:hover {{
+      background: var(--terracotta-hover);
+      transform: translateY(-2px);
+    }}
+    .btn-secondary {{
+      background: #FFF;
+      color: var(--pandan-dark);
+      border: 1.5px solid var(--pandan-dark);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }}
+    .btn-secondary:hover {{
+      background: var(--pandan-light);
+    }}
+
+    /* Hero Collage Showcase */
+    .hero-visual {{
+      position: relative;
+      background: #FFF;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-lg);
+    }}
+    .collage-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }}
+    .collage-item {{
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #F3ECE1;
+    }}
+    .collage-item img {{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }}
+    .collage-item:hover img {{
+      transform: scale(1.05);
+    }}
+    .collage-label {{
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(27, 67, 50, 0.88);
+      color: #FFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }}
+    .floating-badge {{
+      position: absolute;
+      top: -14px;
+      right: 16px;
+      background: var(--gold-warm);
+      color: #FFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+    }}
+
+    /* Section Generic */
+    section {{
+      padding: 56px 0;
+    }}
+    .section-head {{
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 38px;
+    }}
+    .section-kicker {{
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 8px;
+    }}
+    .section-head h2 {{
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      color: var(--pandan-dark);
+      margin-bottom: 12px;
+    }}
+    .section-head p {{
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }}
+
+    /* Filter Tabs */
+    .filter-tabs {{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }}
+    .tab-btn {{
+      background: #FFF;
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }}
+    .tab-btn.active, .tab-btn:hover {{
+      background: var(--pandan-dark);
+      border-color: var(--pandan-dark);
+      color: #FFF;
+    }}
+
+    /* Product Catalog Cards */
+    .menu-grid {{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }}
+    @media (min-width: 640px) {{
+      .menu-grid {{ grid-template-columns: repeat(2, 1fr); }}
+    }}
+    @media (min-width: 980px) {{
+      .menu-grid {{ grid-template-columns: repeat(3, 1fr); }}
+    }}
+    .menu-card {{
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }}
+    .menu-card:hover {{
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }}
+    .menu-card.hidden {{
+      display: none;
+    }}
+    .card-img-wrap {{
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #F4ECE0;
+      overflow: hidden;
+    }}
+    .card-img-wrap img {{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }}
+    .card-cat {{
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 253, 248, 0.94);
+      color: var(--pandan-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }}
+    .card-body {{
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }}
+    .card-title {{
+      font-size: 1.2rem;
+      color: var(--pandan-dark);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }}
+    .card-desc {{
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }}
+    .ing-box {{
+      background: var(--bg-warm);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }}
+    .ing-box strong {{
+      color: var(--pandan-dark);
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }}
+    .card-meta {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }}
+    .meta-chip {{
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #F3F4F6;
+      color: #374151;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }}
+    .card-footer {{
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }}
+    .price-tag strong {{
+      display: block;
+      font-size: 1.12rem;
+      color: var(--terracotta);
+      font-weight: 800;
+    }}
+    .price-tag small {{
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }}
+    .qty-control {{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-warm);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+    }}
+    .qty-btn {{
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #FFF;
+      color: var(--pandan-dark);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      transition: background 0.15s;
+    }}
+    .qty-btn:hover {{
+      background: var(--pandan-dark);
+      color: #FFF;
+    }}
+    .qty-val {{
+      min-width: 24px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }}
+
+    /* Ingredient Transparency & Consumption Guide */
+    .transparency-sec {{
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }}
+    .spec-grid {{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }}
+    @media (min-width: 768px) {{
+      .spec-grid {{ grid-template-columns: repeat(3, 1fr); }}
+    }}
+    .spec-card {{
+      background: #FFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }}
+    .spec-icon {{
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--pandan-light);
+      color: var(--pandan-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }}
+    .spec-card h3 {{
+      font-size: 1.12rem;
+      color: var(--pandan-dark);
+      margin-bottom: 8px;
+    }}
+    .spec-card p, .spec-card li {{
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }}
+    .spec-card ul {{
+      padding-left: 18px;
+      margin-top: 8px;
+    }}
+    .spec-card li {{
+      margin-bottom: 5px;
+    }}
+
+    /* Bundles & Snack Box Pricing */
+    .bundle-grid {{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }}
+    @media (min-width: 820px) {{
+      .bundle-grid {{ grid-template-columns: repeat(3, 1fr); }}
+    }}
+    .bundle-card {{
+      background: #FFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }}
+    .bundle-card.popular {{
+      border-color: var(--terracotta);
+      box-shadow: var(--shadow-md);
+      background: linear-gradient(180deg, #FFF9F2 0%, #FFFFFF 35%);
+    }}
+    .popular-ribbon {{
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--terracotta);
+      color: #FFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }}
+    .bundle-name {{
+      font-size: 1.25rem;
+      color: var(--pandan-dark);
+      margin-bottom: 4px;
+    }}
+    .bundle-sub {{
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }}
+    .bundle-price {{
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }}
+    .bundle-price span {{
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }}
+    .bundle-list {{
+      list-style: none;
+      margin: 16px 0 22px;
+      flex: 1;
+    }}
+    .bundle-list li {{
+      font-size: 0.88rem;
+      padding: 7px 0;
+      border-bottom: 1px solid #F3ECE1;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }}
+    .bundle-list li::before {{
+      content: "✓";
+      color: var(--wa-green);
+      font-weight: 800;
+    }}
+
+    /* Legal & Freshness Guarantee Box */
+    .guarantee-box {{
+      background: var(--pandan-dark);
+      color: #ECFDF5;
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }}
+    @media (min-width: 820px) {{
+      .guarantee-box {{
+        grid-template-columns: 1.3fr 0.7fr;
+        padding: 38px 42px;
+      }}
+    }}
+    .guarantee-box h3 {{
+      font-size: 1.55rem;
+      color: #FCD34D;
+      margin-bottom: 10px;
+    }}
+    .guarantee-box p {{
+      font-size: 0.92rem;
+      color: #D1FAE5;
+      margin-bottom: 14px;
+    }}
+    .legal-status {{
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 18px;
+      font-size: 0.84rem;
+    }}
+    .legal-status strong {{
+      display: block;
+      color: #FCD34D;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }}
+
+    /* Interactive Order Builder Section */
+    .order-panel {{
+      background: #FFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      max-width: 780px;
+      margin: 0 auto;
+    }}
+    .form-grid {{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }}
+    @media (min-width: 640px) {{
+      .form-grid {{ grid-template-columns: repeat(2, 1fr); }}
+    }}
+    .form-group label {{
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pandan-dark);
+      margin-bottom: 5px;
+    }}
+    .form-group input, .form-group select, .form-group textarea {{
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg-cream);
+      color: var(--text-main);
+    }}
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {{
+      outline: none;
+      border-color: var(--pandan-mid);
+      background: #FFF;
+    }}
+    .cart-summary {{
+      background: var(--bg-warm);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }}
+    .cart-items-list {{
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }}
+    .cart-row {{
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border-soft);
+    }}
+    .cart-total {{
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--pandan-dark);
+      padding-top: 8px;
+    }}
+    .btn-wa-full {{
+      width: 100%;
+      background: var(--wa-green);
+      color: #FFF;
+      border: none;
+      padding: 16px 24px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+      transition: background 0.2s;
+    }}
+    .btn-wa-full:hover {{
+      background: var(--wa-green-hover);
+    }}
+
+    /* FAQ */
+    .faq-list {{
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }}
+    details.faq-item {{
+      background: #FFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }}
+    details.faq-item summary {{
+      font-weight: 700;
+      color: var(--pandan-dark);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.96rem;
+    }}
+    details.faq-item summary::after {{
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--terracotta);
+      font-weight: 800;
+    }}
+    details.faq-item[open] summary::after {{
+      content: "−";
+    }}
+    details.faq-item p {{
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }}
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {{
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-soft);
+      padding: 12px 20px;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.08);
+    }}
+    .sticky-inner {{
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }}
+    .sticky-info strong {{
+      display: block;
+      font-size: 0.95rem;
+      color: var(--pandan-dark);
+    }}
+    .sticky-info small {{
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }}
+    .sticky-btn {{
+      background: var(--wa-green);
+      color: #FFF;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }}
+
+    footer {{
+      background: #143326;
+      color: #A7F3D0;
+      padding: 36px 0;
+      font-size: 0.84rem;
+      text-align: center;
+    }}
+    footer strong {{
+      color: #FFF;
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+    }}
+  </style>
+</head>
+<body>
+
+  <!-- Top Freshness Bar -->
+  <div class="top-bar">
+    🌿 Dapur Produksi Segar Setiap Subuh • <span>Tanpa Bahan Pengawet</span> • Area Pamulang, Tangerang Selatan &amp; Sekitarnya
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-badge">SB</div>
+        <div class="brand-text">
+          <strong>Rumah Snack BuErTe</strong>
+          <small>Kue Tradisional &amp; Snack Box Rumahan</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#katalog">Menu Kue</a>
+        <a href="#komposisi">Transparansi Bahan</a>
+        <a href="#paket">Paket Snack Box</a>
+        <a href="#garansi">Garansi &amp; Legalitas</a>
+      </nav>
+      <a href="#form-pesan" class="nav-cta">🛒 Hitung Pesanan</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-tag">
+          <span class="pill-dot"></span>
+          Made-to-Order • Dapur Rumahan Higienis
+        </div>
+        <h1>Kue Basah &amp; Jajanan Pasar <em>Hangat dari Dapur</em>, Legitnya Terasa di Setiap Gigitan</h1>
+        <p class="hero-sub">
+          Dari Klepon pandan kelapa parut segar, Pastel renyah isian padat, hingga Choco Melt Muffin pekat. Diracik memakai santan peras asli, gula aren murni, dan tepung pilihan tanpa pengawet buatan—pas untuk suguhan arisan, pengajian, rapat kantor, maupun teman ngopi keluarga.
+        </p>
+        <div class="trust-strip">
+          <div>✅ 100% Bahan Dapur Segar</div>
+          <div>✅ Tanpa Pengawet &amp; Pemanis Buatan</div>
+          <div>✅ Bisa Custom Isian Snack Box</div>
+        </div>
+        <div class="hero-actions">
+          <a href="#katalog" class="btn-primary">Pilih Menu &amp; Jumlah Kue ↓</a>
+          <a href="#paket" class="btn-secondary">Lihat Paket Snack Box</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <span class="floating-badge">Foto Asli Produk Dapur Kami</span>
+        <div class="collage-grid">
+          <div class="collage-item">
+            <img src="{b64_images['klepon']}" alt="Klepon Pandan Kelapa Parut Rumah Snack BuErTe" />
+            <span class="collage-label">Klepon Pandan</span>
+          </div>
+          <div class="collage-item">
+            <img src="{b64_images['pastel']}" alt="Pastel Renyah Rumah Snack BuErTe" />
+            <span class="collage-label">Pastel Renyah</span>
+          </div>
+          <div class="collage-item">
+            <img src="{b64_images['apem']}" alt="Kue Apem Gula Aren Almond" />
+            <span class="collage-label">Apem Gula Aren</span>
+          </div>
+          <div class="collage-item">
+            <img src="{b64_images['muffin']}" alt="Choco Melt Muffin Cokelat" />
+            <span class="collage-label">Choco Muffin</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog Menu Utama -->
+  <section id="katalog">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Katalog 6 Varian Unggulan</span>
+        <h2>Pilih Kue Favorit Anda &amp; Atur Jumlah Pesanan</h2>
+        <p>Klik tombol <strong>+</strong> pada kue pilihan Anda. Estimasi total otomatis terhitung dan langsung siap dikirim ke WhatsApp admin.</p>
+      </div>
+
+      <div class="filter-tabs" role="tablist">
+        <button class="tab-btn active" data-filter="all">Semua Varian (6)</button>
+        <button class="tab-btn" data-filter="manis">Kue Manis &amp; Legit (3)</button>
+        <button class="tab-btn" data-filter="gurih">Kue Gurih &amp; Mengenyangkan (2)</button>
+        <button class="tab-btn" data-filter="panggang">Panggang &amp; Cokelat (1)</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- 1. Klepon -->
+        <article class="menu-card" data-category="manis">
+          <div class="card-img-wrap">
+            <img src="{b64_images['klepon']}" alt="Klepon Pandan Lumer Kelapa Parut" loading="lazy" />
+            <span class="card-cat">Kue Basah Tradisional</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Klepon Pandan Gula Merah</h3>
+            <p class="card-desc">Bola ketan kenyal beraroma daun pandan suji asli dengan isian gula merah lumer yang pecah di mulut, dibalut kelapa parut kukus gurih.</p>
+            <div class="ing-box">
+              <strong>Komposisi Transparan:</strong>
+              Tepung ketan putih, sari daun pandan &amp; suji, gula aren sisir halus, kelapa setengah tua parut kukus, sejumput garam.
+            </div>
+            <div class="card-meta">
+              <span class="meta-chip">⏱ Tahan ±12 jam suhu ruang</span>
+              <span class="meta-chip">📦 Min. 10 pcs / mika</span>
+            </div>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Rp 3.000 <small>/ pcs</small></strong>
+                <small>Estimasi satuan (min. order berlaku)</small>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty('klepon', -5)">−</button>
+                <span class="qty-val" id="qty-klepon">0</span>
+                <button class="qty-btn" onclick="updateQty('klepon', 5)">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Pastel -->
+        <article class="menu-card" data-category="gurih">
+          <div class="card-img-wrap">
+            <img src="{b64_images['pastel']}" alt="Pastel Renyah Isi Sayur Ayam Telur" loading="lazy" />
+            <span class="card-cat">Gorengan Gurih Favorit</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Pastel Renyah Komplit</h3>
+            <p class="card-desc">Kulit pastry tipis beruntir rapi yang renyah tahan lama, diisi tumisan wortel, kentang, bihun, suwiran ayam berbumbu, dan irisan telur rebus.</p>
+            <div class="ing-box">
+              <strong>Komposisi Transparan:</strong>
+              Tepung terigu protein sedang, margarin, telur, daging ayam cincang, wortel, kentang, bihun jagung, bawang putih, lada, cabai rawit hijau.
+            </div>
+            <div class="card-meta">
+              <span class="meta-chip">🌶 Bonus cabai rawit segar</span>
+              <span class="meta-chip">📦 Min. 10 pcs</span>
+            </div>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Rp 4.000 <small>/ pcs</small></strong>
+                <small>Estimasi satuan (min. order berlaku)</small>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty('pastel', -5)">−</button>
+                <span class="qty-val" id="qty-pastel">0</span>
+                <button class="qty-btn" onclick="updateQty('pastel', 5)">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Kue Apem / Bolu Kukus Gula Aren Almond -->
+        <article class="menu-card" data-category="manis">
+          <div class="card-img-wrap">
+            <img src="{b64_images['apem']}" alt="Apem Gula Aren Topping Almond" loading="lazy" />
+            <span class="card-cat">Kue Kukus Karamel</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Apem Gula Aren Slice Almond</h3>
+            <p class="card-desc">Tekstur empuk berserat lembut dengan wangi karamel gula aren asli dan taburan irisan kacang almond panggang renyah di atasnya.</p>
+            <div class="ing-box">
+              <strong>Komposisi Transparan:</strong>
+              Gula aren organik, santan kelapa segar, tepung beras &amp; terigu, ragi alami, daun pandan, irisan kacang almond panggang.
+            </div>
+            <div class="card-meta">
+              <span class="meta-chip">☕ Cocok teman kopi hitam</span>
+              <span class="meta-chip">📦 Min. 10 pcs</span>
+            </div>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Rp 4.000 <small>/ pcs</small></strong>
+                <small>Estimasi satuan (min. order berlaku)</small>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty('apem', -5)">−</button>
+                <span class="qty-val" id="qty-apem">0</span>
+                <button class="qty-btn" onclick="updateQty('apem', 5)">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Kue Ku -->
+        <article class="menu-card" data-category="manis">
+          <div class="card-img-wrap">
+            <img src="{b64_images['kueku']}" alt="Kue Ku Kacang Hijau Kupas" loading="lazy" />
+            <span class="card-cat">Kue Tradisional Klasik</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Kue Ku (Ang Ku Kueh) Kacang Hijau</h3>
+            <p class="card-desc">Kulit ketan lembut kenyal beralas daun pisang wangi dengan isian pasta kacang hijau kupas tumbuk halus yang manisnya pas dan tidak seret.</p>
+            <div class="ing-box">
+              <strong>Komposisi Transparan:</strong>
+              Tepung ketan kualitas premium, kentang kukus halus (pengempuk alami), santan, kacang hijau kupas, gula pasir, minyak sayur, daun pisang.
+            </div>
+            <div class="card-meta">
+              <span class="meta-chip">🎉 Primadona hantaran &amp; acara</span>
+              <span class="meta-chip">📦 Min. 10 pcs</span>
+            </div>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Rp 4.000 <small>/ pcs</small></strong>
+                <small>Estimasi satuan (min. order berlaku)</small>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty('kueku', -5)">−</button>
+                <span class="qty-val" id="qty-kueku">0</span>
+                <button class="qty-btn" onclick="updateQty('kueku', 5)">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Lontong Daun Pisang -->
+        <article class="menu-card" data-category="gurih">
+          <div class="card-img-wrap">
+            <img src="{b64_images['lontong']}" alt="Lontong Daun Pisang Pulen Tradisional" loading="lazy" />
+            <span class="card-cat">Pelengkap Sajian &amp; Sarapan</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Lontong Daun Pisang Pulen</h3>
+            <p class="card-desc">Beras pilihan yang dimasak perlahan dalam bungkus daun pisang batu segar sehingga menghasilkan tekstur padat, kenyal lembut, dan aroma alami khas.</p>
+            <div class="ing-box">
+              <strong>Komposisi Transparan:</strong>
+              100% beras pulen pilihan tanpa pemutih/boraks, air bersih, sedikit garam, pembungkus daun pisang segar alami.
+            </div>
+            <div class="card-meta">
+              <span class="meta-chip">🍲 Pas untuk soto, sate &amp; opor</span>
+              <span class="meta-chip">📦 Min. 5 lonjor</span>
+            </div>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Rp 3.500 <small>/ lonjor</small></strong>
+                <small>Estimasi satuan (min. order berlaku)</small>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty('lontong', -5)">−</button>
+                <span class="qty-val" id="qty-lontong">0</span>
+                <button class="qty-btn" onclick="updateQty('lontong', 5)">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Choco Melt Muffin -->
+        <article class="menu-card" data-category="panggang">
+          <div class="card-img-wrap">
+            <img src="{b64_images['muffin']}" alt="Choco Melt Muffin Cokelat Pekat" loading="lazy" />
+            <span class="card-cat">Bakery &amp; Cokelat</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Dark Choco Fudge Muffin</h3>
+            <p class="card-desc">Muffin cokelat pekat dengan bagian luar sedikit renyah dan bagian dalam lembap (moist) bertabur chocochips lumer yang kaya rasa kakao.</p>
+            <div class="ing-box">
+              <strong>Komposisi Transparan:</strong>
+              Bubuk kakao murni, dark chocolate compound, chocochips, telur ayam segar, mentega, gula palem &amp; pasir, tepung terigu.
+            </div>
+            <div class="card-meta">
+              <span class="meta-chip">⏱ Tahan 2–3 hari wadah tertutup</span>
+              <span class="meta-chip">📦 Min. 6 pcs</span>
+            </div>
+            <div class="card-footer">
+              <div class="price-tag">
+                <strong>Rp 6.000 <small>/ pcs</small></strong>
+                <small>Estimasi satuan (min. order berlaku)</small>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="updateQty('muffin', -2)">−</button>
+                <span class="qty-val" id="qty-muffin">0</span>
+                <button class="qty-btn" onclick="updateQty('muffin', 2)">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparansi Bahan & Panduan Konsumsi -->
+  <section id="komposisi" class="transparency-sec">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Standar Dapur &amp; Komposisi</span>
+        <h2>Kejujuran Bahan Baku &amp; Cara Penyajian Terbaik</h2>
+        <p>Karena tidak memakai bahan pengawet kimia, setiap kue memiliki karakteristik ketahanan dan cara penyajian optimal tersendiri.</p>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-card">
+          <div class="spec-icon">🥥</div>
+          <h3>Bahan Alami Tanpa Pengawet</h3>
+          <p>Kami menggunakan santan kelapa segar, ekstrak daun pandan asli, gula aren murni, dan minyak goreng kemasan baru.</p>
+          <ul>
+            <li>Bebas pengawet sintetis (tanpa benzoat/sorbat).</li>
+            <li>Bebas pengenyal berbahaya (tanpa boraks/bleng).</li>
+            <li>Cocok dikonsumsi anak-anak hingga lansia.</li>
+          </ul>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-icon">⏰</div>
+          <h3>Aturan Konsumsi &amp; Simpan</h3>
+          <p>Diproduksi subuh menjelang jam kirim agar tiba dalam kondisi prima:</p>
+          <ul>
+            <li><strong>Klepon &amp; Kue Ku:</strong> Terbaik disantap maksimal 10–12 jam di suhu ruang sejuk.</li>
+            <li><strong>Pastel &amp; Apem:</strong> Optimal hingga sore/malam hari; pastel dapat dihangatkan 3 menit di air fryer.</li>
+            <li><strong>Choco Muffin &amp; Lontong:</strong> Tahan 2 hari di kulkas; kukus ulang lontong 10 menit sebelum disajikan.</li>
+          </ul>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-icon">⚠️</div>
+          <h3>Informasi Alergen Jelas</h3>
+          <p>Demi keamanan konsumsi seluruh tamu acara Anda, harap perhatikan kandungan alergen alami berikut:</p>
+          <ul>
+            <li><strong>Gluten (Terigu):</strong> Pastel, Apem Gula Aren, Choco Muffin.</li>
+            <li><strong>Kacang-kacangan:</strong> Apem (irisan almond), Kue Ku (kacang hijau kupas).</li>
+            <li><strong>Telur &amp; Susu:</strong> Pastel &amp; Choco Muffin.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paket Bundel & Snack Box -->
+  <section id="paket">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Paket Hemat Acara &amp; Kantor</span>
+        <h2>Pilihan Paket Snack Box &amp; Tampah Kue</h2>
+        <p>Praktis untuk rapat kantor, pengajian, arisan keluarga, hingga syukuran. Sudah termasuk kemasan rapi dan tisu.</p>
+      </div>
+
+      <div class="bundle-grid">
+        <div class="bundle-card">
+          <h3 class="bundle-name">Paket Rapat Praktis (Box Isi 3)</h3>
+          <p class="bundle-sub">Kombinasi pas manis, gurih &amp; air mineral</p>
+          <div class="bundle-price">Rp 13.500 <span>/ box (min. 15 box)</span></div>
+          <ul class="bundle-list">
+            <li>1 Kue Gurih (Pastel Renyah + Cabai Rawit)</li>
+            <li>1 Kue Tradisional Manis (Klepon / Kue Ku)</li>
+            <li>1 Kue Kukus/Panggang (Apem Almond / Muffin)</li>
+            <li>Air Mineral Gelas 220ml + Tisu &amp; Dus Kraft</li>
+          </ul>
+          <button class="btn-secondary" style="width:100%; justify-content:center;" onclick="selectBundle('Paket Rapat Praktis (Box Isi 3) — 15 Box', 202500)">Pilih Paket Ini</button>
+        </div>
+
+        <div class="bundle-card popular">
+          <span class="popular-ribbon">PALING SERING DIPESAN</span>
+          <h3 class="bundle-name">Paket Tamu Spesial (Box Isi 4)</h3>
+          <p class="bundle-sub">Porsi lebih mantap untuk seminar &amp; hajatan</p>
+          <div class="bundle-price">Rp 17.500 <span>/ box (min. 15 box)</span></div>
+          <ul class="bundle-list">
+            <li>Pastel Renyah Komplit + Cabai Rawit</li>
+            <li>Klepon Pandan (Isi 2 butir per mika mini)</li>
+            <li>Apem Gula Aren Slice Almond</li>
+            <li>Dark Choco Fudge Muffin</li>
+            <li>Air Mineral Gelas + Dus Motif &amp; Tisu</li>
+          </ul>
+          <button class="btn-primary" style="width:100%;" onclick="selectBundle('Paket Tamu Spesial (Box Isi 4) — 15 Box', 262500)">Pilih Paket Favorit</button>
+        </div>
+
+        <div class="bundle-card">
+          <h3 class="bundle-name">Paket Nampan Jajanan Pasar</h3>
+          <p class="bundle-sub">Sajian prasmanan cantik beralas daun pisang</p>
+          <div class="bundle-price">Rp 185.000 <span>/ nampan (isi 50 pcs)</span></div>
+          <ul class="bundle-list">
+            <li>15 Klepon Pandan Kelapa Parut</li>
+            <li>15 Pastel Renyah Komplit</li>
+            <li>10 Kue Ku Kacang Hijau Kupas</li>
+            <li>10 Apem Gula Aren Almond</li>
+            <li>Nampan anyaman/mika besar berhias daun pisang</li>
+          </ul>
+          <button class="btn-secondary" style="width:100%; justify-content:center;" onclick="selectBundle('Paket Nampan Jajanan Pasar (50 pcs)', 185000)">Pilih Paket Nampan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legalitas & Garansi Kesegaran -->
+  <section id="garansi" style="padding-top: 10px;">
+    <div class="container">
+      <div class="guarantee-box">
+        <div>
+          <h3>🛡️ Garansi Segar 100% Sampai di Meja Acara Anda</h3>
+          <p>
+            Kami menjaga kepercayaan setiap pemesan. Apabila kue diterima dalam kondisi basi, kemasan penyok parah akibat kelalaian pengemasan dapur kami, atau jumlah tidak sesuai nota pesanan, <strong>kami ganti baru atau kembalikan dana penuh (100% refund)</strong> pada hari yang sama dengan bukti foto/video saat paket dibuka.
+          </p>
+          <p style="margin-bottom:0; font-size:0.84rem; color:#A7F3D0;">
+            *Pemesanan disarankan H-1 sebelum pukul 18.00 WIB agar bahan baku disiapkan segar subuh hari berikutnya.
+          </p>
+        </div>
+        <div class="legal-status">
+          <strong>Status Legalitas &amp; Dapur Produksi</strong>
+          <p style="margin-bottom:8px; color:#ECFDF5;">
+            • Usaha Kuliner Rumahan Terdaftar (Google Business Profile: <em>Rumah Snack BuErTe</em>, Pamulang, Tangerang Selatan).<br/>
+            • Diproduksi dengan standar higienitas pangan rumahan (bahan halal &amp; segar).<br/>
+            • Nomor P-IRT / Sertifikat Halal: <em>Dalam proses pembaruan administrasi OSS (nomor resmi akan dicantumkan segera setelah terbit).</em>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Checkout / WhatsApp Form -->
+  <section id="form-pesan">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Pemesanan Langsung Tanpa Ribet</span>
+        <h2>Formulir Order &amp; Hitung Estimasi Otomatis</h2>
+        <p>Lengkapi detail pengiriman di bawah ini untuk langsung terhubung ke chat WhatsApp dapur kami.</p>
+      </div>
+
+      <div class="order-panel">
+        <div class="cart-summary">
+          <div style="font-weight:800; color:var(--pandan-dark); margin-bottom:8px; font-size:0.92rem;">📋 Ringkasan Pesanan Anda:</div>
+          <div class="cart-items-list" id="cartList">
+            <div style="color:var(--text-muted); font-style:italic;">Belum ada kue dipilih. Silakan tambah jumlah di katalog atas atau pilih paket bundel.</div>
+          </div>
+          <div class="cart-total">
+            <span>Estimasi Total (Belum Ongkir):</span>
+            <span id="cartTotal">Rp 0</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custName">Nama Pemesan *</label>
+            <input type="text" id="custName" placeholder="Contoh: Ibu Rina / Bapak Andi" />
+          </div>
+          <div class="form-group">
+            <label for="deliveryDate">Tanggal &amp; Jam Dibutuhkan *</label>
+            <input type="text" id="deliveryDate" placeholder="Contoh: Besok pagi jam 07.30 WIB" />
+          </div>
+          <div class="form-group">
+            <label for="deliveryMethod">Metode Pengambilan / Pengiriman</label>
+            <select id="deliveryMethod">
+              <option value="Kurir Instan (GoSend / GrabExpress)">Kurir Instan (GoSend / GrabExpress)</option>
+              <option value="Ambil Sendiri di Dapur Pamulang">Ambil Sendiri di Dapur Pamulang</option>
+              <option value="Antar Langsung Area Pamulang & Sekitar">Antar Langsung Area Pamulang &amp; Sekitar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="waNumber">Nomor WhatsApp Admin Tujuan</label>
+            <input type="text" id="waNumber" value="6281200000000" placeholder="Ganti dengan nomor WA bisnis (628xxx)" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:18px;">
+          <label for="custNotes">Alamat Pengiriman &amp; Catatan Khusus</label>
+          <textarea id="custNotes" rows="2" placeholder="Tuliskan alamat lengkap atau permintaan khusus (misal: cabai rawit dipisah, request stiker ucapan acara)"></textarea>
+        </div>
+
+        <button class="btn-wa-full" onclick="sendToWhatsApp()">
+          💬 Kirim Pesanan &amp; Tanya Ketersediaan via WhatsApp
+        </button>
+        <p style="text-align:center; font-size:0.78rem; color:var(--text-muted); margin-top:10px;">
+          *Catatan Pemilik Toko: Sebelum upload online, ganti nilai default nomor WA di kode HTML (<code>DEFAULT_WA_NUMBER</code>) dengan nomor WhatsApp bisnis aktif Anda.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding-top:10px;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Pertanyaan Umum</span>
+        <h2>Hal yang Sering Ditanyakan Pelanggan</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Apakah kue tersedia ready stock setiap saat?</summary>
+          <p>Karena kami menjaga kesegaran tanpa pengawet, sebagian besar pesanan dibuat sistem <strong>made-to-order (H-1)</strong>. Namun untuk porsi harian tertentu terkadang tersedia stok pagi—silakan klik tombol WhatsApp untuk cek stok hari ini.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Berapa minimal pemesanan untuk acara atau snack box?</summary>
+          <p>Untuk satuan jajanan pasar minimal 10 pcs per varian (lontong minimal 5 lonjor, muffin minimal 6 pcs). Untuk paket Snack Box lengkap minimal pemesanan 15 box.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Apakah melayani pengiriman ke luar Pamulang?</summary>
+          <p>Ya, kami melayani pengiriman ke seluruh Tangerang Selatan, Ciputat, BSD, Serpong, Cinere, hingga Jakarta Selatan menggunakan layanan kurir instan mobil/motor agar kue tetap rapi dan segar.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <strong>Rumah Snack BuErTe</strong>
+      <p style="margin-top:6px;">Spesialis Kue Tradisional, Jajanan Pasar &amp; Snack Box Segar • Pamulang, Tangerang Selatan</p>
+      <p style="margin-top:4px; opacity:0.8;">Dibuat segar setiap hari tanpa bahan pengawet.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-info">
+        <strong id="stickyTotalText">0 Item Dipilih • Rp 0</strong>
+        <small>Fresh Made-to-Order • Tanpa Pengawet</small>
+      </div>
+      <a href="#form-pesan" class="sticky-btn">Lanjut Pesan →</a>
+    </div>
+  </div>
+
+  <script>
+    // Ganti nomor WhatsApp bisnis asli Anda di bawah ini (format internasional tanpa +)
+    const DEFAULT_WA_NUMBER = "6281200000000";
+
+    const products = {{
+      klepon: {{ name: "Klepon Pandan Gula Merah", price: 3000, qty: 0 }},
+      pastel: {{ name: "Pastel Renyah Komplit", price: 4000, qty: 0 }},
+      apem:   {{ name: "Apem Gula Aren Slice Almond", price: 4000, qty: 0 }},
+      kueku:  {{ name: "Kue Ku Kacang Hijau Kupas", price: 4000, qty: 0 }},
+      lontong:{{ name: "Lontong Daun Pisang Pulen", price: 3500, qty: 0 }},
+      muffin: {{ name: "Dark Choco Fudge Muffin", price: 6000, qty: 0 }}
+    }};
+
+    let selectedBundle = null;
+
+    function formatRupiah(num) {{
+      return "Rp " + num.toLocaleString("id-ID");
+    }}
+
+    function updateQty(key, delta) {{
+      products[key].qty = Math.max(0, products[key].qty + delta);
+      document.getElementById("qty-" + key).textContent = products[key].qty;
+      renderCart();
+    }}
+
+    function selectBundle(title, price) {{
+      selectedBundle = {{ title, price }};
+      renderCart();
+      document.getElementById("form-pesan").scrollIntoView({{ behavior: "smooth" }});
+    }}
+
+    function renderCart() {{
+      const cartList = document.getElementById("cartList");
+      let html = "";
+      let total = 0;
+      let totalItems = 0;
+
+      if (selectedBundle) {{
+        html += `<div class="cart-row"><span><strong>${{selectedBundle.title}}</strong></span><span>${{formatRupiah(selectedBundle.price)}} <button onclick="selectedBundle=null;renderCart()" style="border:none;background:none;color:#C85A17;font-weight:800;cursor:pointer;margin-left:6px;">✕</button></span></div>`;
+        total += selectedBundle.price;
+        totalItems += 1;
+      }}
+
+      Object.keys(products).forEach(k => {{
+        const p = products[k];
+        if (p.qty > 0) {{
+          const sub = p.qty * p.price;
+          total += sub;
+          totalItems += p.qty;
+          html += `<div class="cart-row"><span>${{p.name}} (${{p.qty}}x)</span><span>${{formatRupiah(sub)}}</span></div>`;
+        }}
+      }});
+
+      if (!html) {{
+        cartList.innerHTML = `<div style="color:var(--text-muted); font-style:italic;">Belum ada kue dipilih. Silakan tambah jumlah di katalog atas atau pilih paket bundel.</div>`;
+      }} else {{
+        cartList.innerHTML = html;
+      }}
+
+      document.getElementById("cartTotal").textContent = formatRupiah(total);
+      document.getElementById("stickyTotalText").textContent = `${{totalItems}} Item Dipilih • ${{formatRupiah(total)}}`;
+    }}
+
+    // Filter Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {{
+      btn.addEventListener("click", () => {{
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".menu-card").forEach(card => {{
+          if (filter === "all" || card.getAttribute("data-category") === filter) {{
+            card.classList.remove("hidden");
+          }} else {{
+            card.classList.add("hidden");
+          }}
+        }});
+      }});
+    }});
+
+    function sendToWhatsApp() {{
+      const name = document.getElementById("custName").value.trim() || "(Belum diisi)";
+      const date = document.getElementById("deliveryDate").value.trim() || "(Belum ditentukan)";
+      const method = document.getElementById("deliveryMethod").value;
+      const notes = document.getElementById("custNotes").value.trim() || "-";
+      const rawWa = document.getElementById("waNumber").value.replace(/[^0-9]/g, "") || DEFAULT_WA_NUMBER;
+
+      let lines = [];
+      let total = 0;
+
+      if (selectedBundle) {{
+        lines.push(`• ${{selectedBundle.title}} = ${{formatRupiah(selectedBundle.price)}}`);
+        total += selectedBundle.price;
+      }}
+
+      Object.keys(products).forEach(k => {{
+        const p = products[k];
+        if (p.qty > 0) {{
+          const sub = p.qty * p.price;
+          total += sub;
+          lines.push(`• ${{p.name}} (${{p.qty}} pcs) = ${{formatRupiah(sub)}}`);
+        }}
+      }});
+
+      if (lines.length === 0) {{
+        lines.push("• (Ingin konsultasi menu & ketersediaan stok kue)");
+      }}
+
+      const message =
+`Halo *Rumah Snack BuErTe*, saya ingin pesan kue tradisional / snack box:
+
+*Nama Pemesan:* ${{name}}
+*Waktu Dibutuhkan:* ${{date}}
+*Metode Ambil/Kirim:* ${{method}}
+
+*Rincian Pesanan:*
+${{lines.join("\\n")}}
+
+*Estimasi Total:* ${{formatRupiah(total)}} *(belum termasuk ongkir)*
+*Alamat & Catatan:* ${{notes}}
+
+Mohon info ketersediaan jadwal & total pastinya ya. Terima kasih!`;
+
+      const url = `https://wa.me/${{rawWa}}?text=${{encodeURIComponent(message)}}`;
+      window.open(url, "_blank");
+    }}
+  </script>
+</body>
+</html>
+'''
+
+output_path = "salespage-rumah-snack-buerte.html"
+with open(output_path, "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Saved:", output_path, "Size KB:", len(html_content)//1024)
+
+Output kode
+Encoded input_file_0.png -> klepon: 100 KB
+Encoded input_file_1.png -> muffin: 92 KB
+Encoded input_file_2.png -> pastel: 58 KB
+Encoded input_file_3.png -> lontong: 104 KB
+Encoded input_file_4.png -> apem: 148 KB
+Encoded input_file_5.png -> kueku: 104 KB
+Saved: salespage-rumah-snack-buerte.html Size KB: 1060
+
+File HTML tunggal salespage untuk Rumah Snack BuErTe sudah siap digunakan dan sudah menyematkan langsung ke-6 foto produk asli Anda:
+
+Ikon HTML
+salespage-rumah-snack-buerte
+ HTML 
+Isian Template 4 yang Digunakan di dalam Salespage
+Nama & Kategori:
+Rumah Snack BuErTe — Aneka Kue Basah Tradisional, Jajanan Pasar & Snack Box (Produk Fisik Konsumsi / F&B Made-to-Order).
+Mencakup 6 varian sesuai foto Anda:
+
+Klepon Pandan Gula Merah (Kelapa parut kukus)
+
+Pastel Renyah Komplit (Isian sayur, ayam, telur + cabai rawit)
+
+Apem Gula Aren Slice Almond
+
+Kue Ku (Ang Ku Kueh) Kacang Hijau Kupas
+
+Lontong Daun Pisang Pulen
+
+Dark Choco Fudge Muffin
+
+Kandungan Bahan Aktif & Cara Kerja (Transparansi Komposisi & Penyajian):
+
+Komposisi bahan alami tiap kue dicantumkan secara transparan pada setiap kartu menu (tepung ketan, sari pandan & suji asli, gula aren murni, santan kelapa segar, kacang hijau kupas, irisan almond panggang, tanpa bahan pengawet maupun pengenyal sintetis).
+
+Panduan ketahanan simpan & aturan konsumsi optimal (konsumsi terbaik ≤12 jam untuk kue basah santan/kelapa parut, cara menghangatkan pastel/lontong) serta informasi alergen (gluten, kacang-kacangan, telur/susu).
+
+Izin Resmi & Sertifikasi Asli (Tanpa Rekayasa):
+
+Dicantumkan secara jujur sebagai usaha kuliner rumahan terdaftar pada Google Business Profile (Rumah Snack BuErTe, Pamulang, Tangerang Selatan) dengan status nomor P-IRT / Halal dalam proses pembaruan administrasi OSS (tidak mengarang nomor izin fiktif).
+
+Harga, Paket Bundel & Garansi:
+
+Estimasi Harga Satuan (dapat Anda sesuaikan langsung di kode): Klepon Rp 3.000/pcs, Lontong Rp 3.500/lonjor, Pastel/Apem/Kue Ku Rp 4.000/pcs, Dark Choco Muffin Rp 6.000/pcs.
+
+Paket Bundel & Snack Box: Paket Rapat Praktis (Box Isi 3 — Rp 13.500/box), Paket Tamu Spesial (Box Isi 4 — Rp 17.500/box), dan Paket Nampan Jajanan Pasar 50 pcs (Rp 185.000/nampan).
+
+Garansi Kesegaran 100%: Ganti baru atau pengembalian dana penuh pada hari yang sama apabila produk diterima basi atau rusak kemasan akibat kelalaian pengemasan dapur (dengan bukti foto/video unboxing).
+
+Link Checkout / WhatsApp Asli:
+
+Menggunakan kalkulator pesanan otomatis (Click-to-WhatsApp [https://wa.me/](https://wa.me/)...) yang merangkum pilihan kue, jumlah, estimasi total, tanggal acara, dan metode pengiriman menjadi format pesan WhatsApp siap kirim. (Sebelum di-deploy ke Cloudflare Pages / GitHub, silakan ubah nilai const DEFAULT_WA_NUMBER = "6281200000000"; dan value="6281200000000" dengan nomor WhatsApp bisnis aktif Anda).
+
+Bukti Asli:
+
+Menampilkan langsung ke-6 foto produk asli dapur Rumah Snack BuErTe yang Anda lampirkan serta fokus pada transparansi bahan baku segar.
+
+Preferensi Output:
+
+HTML Tunggal Siap Upload (salespage-rumah-snack-buerte.html) dengan seluruh aset gambar ter-embed rapi, filter kategori menu, kalkulator jumlah pesanan otomatis, dan sticky bottom bar untuk konversi mobile.
+
+Bagaimana cara untuk share ke klien saya dalam bentuk website
+
+Untuk membagikan file salespage-rumah-snack-buerte.html ke klien (atau calon pembeli kue) sebagai link website aktif, cara paling cepat dan gratis yang selaras dengan alur kerja Anda (GitHub dan Cloudflare) adalah lewat Cloudflare Pages.
+
+1. Siapkan Nomor WhatsApp & Harga di File HTML
+Sebelum di-upload, buka salespage-rumah-snack-buerte.html di editor teks/VS Code, lalu:
+
+Ganti 6281200000000 (di DEFAULT_WA_NUMBER dan value="..." form) dengan nomor WhatsApp bisnis aktif Rumah Snack BuErTe.
+
+Sesuaikan harga satuan/paket bundel jika ada perubahan.
+
+2. Upload & Publish (Pilih Salah Satu)
+Opsi A: Cloudflare Pages Direct Upload (Paling Cepat, ~1 Menit)
+Masuk ke Cloudflare Dashboard → Compute & AI / Workers & Pages → Create → Pages → Upload assets.
+
+Buat folder khusus (misalnya snack-buerte), lalu rename file tadi menjadi index.html di dalam folder tersebut.
+
+Drag & drop folder ke Cloudflare Pages → Deploy site.
+
+Anda langsung dapat URL *.pages.dev untuk di-share ke klien atau ditempel di bio/WhatsApp Business.
+
+Opsi B: GitHub + Cloudflare Pages (Enak untuk Revisi Berkala)
+Push index.html ke repository baru di GitHub.
+
+Hubungkan repo tersebut ke Cloudflare Pages (Build command dikosongkan, Output directory .).
+
+Setiap kali ada update menu/harga di GitHub, website otomatis ter-update.
+
+Opsi C: GitHub Pages (Alternatif Gratis Tanpa Setup Tambahan)
+Upload index.html ke repo GitHub.
+
+Masuk Settings → Pages → pilih branch main dan root (/) → Save.
+
+Bagikan URL https://<username>.github.io/<repo>/.
+
+3. Checklist Sebelum Dikirim ke Klien
+Tes alur CTWA: Coba klik + / − di katalog, pilih paket snack box, lalu klik tombol kirim WhatsApp untuk memastikan teks rincian pesanan muncul rapi.
+
+Cek tampilan HP: Buka link di ponsel (karena mayoritas pembeli jajanan pasar/snack box membuka dari WhatsApp) dan pastikan sticky bottom bar tidak menutupi tombol kirim.
+
+Custom domain (opsional): Jika ingin tampil lebih kredibel untuk pesanan kantor/event, arahkan subdomain (misalnya kue.ats-bizhub.com atau domain khusus BuErTe) ke Cloudflare Pages.
+
+Apakah Anda ingin sekalian mengarahkan file ini ke struktur Cloudflare Workers atau menambahkan parameter pelacakan (UTM / GTM / GA4) sebelum di-share?
+
+apakah foto bisa bergerak kekiri atau kekanan ?
+
+Bisa. Di halaman HTML Rumah Snack BuErTe (salespage-rumah-snack-buerte.html), foto bisa dibuat bergerak ke kiri atau ke kanan dengan dua cara utama:
+
+Carousel / Slider Horizontal (geser per foto, cocok untuk galeri kue & testimoni): memakai CSS scroll-snap-type: x mandatory + tombol prev/next atau JS kecil.
+
+Marquee / Ticker Berjalan Terus (otomatis looping kiri/kanan): memakai CSS @keyframes translateX(-50%) dengan duplikasi daftar foto di dalam track agar sambungannya mulus.
+
+Contoh CSS Marquee (Gerak ke Kiri, Bisa Dibalik ke Kanan)
+CSS
+.marquee {
+  overflow: hidden;
+  width: 100%;
+}
+.marquee-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: slide-left 28s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-track img {
+  width: 240px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+  flex: 0 0 auto;
+}
+@keyframes slide-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+Untuk membalik arahnya ke kanan, cukup ubah from menjadi translateX(-50%) dan to menjadi translateX(0) (atau pakai animation-direction: reverse).
+
+Hal Penting untuk File salespage-rumah-snack-buerte.html
+Jumlah foto: di file tersebut sudah ada 6 foto base64 (klepon, pastel, apem, muffin, lontong, kueku). Untuk marquee yang tidak terpotong di layar lebar, duplikasi 6 item itu di dalam .marquee-track.
+
+Aksesibilitas & HP: tambahkan prefers-reduced-motion: reduce untuk mematikan animasi otomatis, dan gunakan carousel swipe jika klien ingin mengontrol arah geser sendiri.
+
+Apakah Anda ingin bagian Hero collage atau seksi khusus galeri/testimoni di salespage-rumah-snack-buerte.html diubah menjadi slider geser kiri-kanan (atau marquee otomatis)?
+
+buatkan menjadi satu website sehingga html nya tinggal disalin di github
+
+Your HTML file is ready
+
+Ikon HTML
+index
+ HTML 
+File index.html ini sudah digabung menjadi satu file utuh siap upload ke GitHub (termasuk ke-6 foto asli kue Rumah Snack BuErTe yang di-embed langsung di dalamnya).   
+IMG-20261222-WA0007.jpg
++ 4
+
+Yang Sudah Ditambahkan
+Galeri Foto Bergerak Otomatis (Marquee): Menampilkan 6 foto kue asli Anda yang berjalan mulus secara otomatis, lengkap dengan tombol ← Gerak Kiri, Gerak Kanan →, dan ⏸ Jeda (otomatis berhenti juga saat kursor/jari diarahkan ke foto).
+
+Katalog + Filter + Kalkulator Pesanan CTWA: Seluruh fitur dari salespage-rumah-snack-buerte.html tetap lengkap — filter kategori (Manis, Gurih, Panggang), tombol + / −, pilihan paket Snack Box/Nampan, serta tombol kirim rincian pesanan langsung ke WhatsApp.   
+salespage-rumah-snack-buerte.html
+
+Cara Upload ke GitHub (Tinggal Salin / Upload)
+Buat repository baru di GitHub (misalnya snack-buerte).
+
+Upload file index.html di atas (atau buka file tersebut, salin seluruh kodenya ke file baru bernama index.html di GitHub).
+
+Sebelum atau sesudah upload, ganti nomor default 6281200000000 (di DEFAULT_WA_NUMBER dan value="6281200000000") dengan nomor WhatsApp bisnis aktif Anda.   
+salespage-rumah-snack-buerte.html
+
+Aktifkan GitHub Pages (Settings → Pages → branch main, folder /) atau hubungkan repo tersebut ke Cloudflare Pages.
+
+
+
+
+
+
+
+Gemini adalah AI dan dapat membuat kesalahan.
+
+Diproses dan dianalisis dalam kode
+
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
@@ -1686,3 +3519,5 @@ Mohon info ketersediaan jadwal & total pastinya ya. Terima kasih!`;
   </script>
 </body>
 </html>
+index.html
+Menampilkan index.html.

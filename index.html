@@ -32,7 +32,7 @@
       --radius-lg: 22px;
     }
 
-    * {{
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -156,7 +156,7 @@
       transform: translateY(-1px);
     }
     @media (min-width: 820px) {
-      .nav-links {{ display: flex; }
+      .nav-links { display: flex; }
     }
 
     /* Hero Section */
@@ -176,7 +176,7 @@
         grid-template-columns: 1.12fr 0.88fr;
         gap: 44px;
       }
-      .hero {{ padding: 54px 0 64px; }
+      .hero { padding: 54px 0 64px; }
     }
     .pill-tag {
       display: inline-flex;
@@ -198,8 +198,8 @@
       animation: pulse 1.8s infinite;
     }
     @keyframes pulse {
-      0%, 100% {{ transform: scale(1); opacity: 1; }
-      50% {{ transform: scale(1.45); opacity: 0.6; }
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.6; }
     }
     .hero h1 {
       font-size: clamp(2rem, 4.2vw, 3.05rem);
@@ -255,7 +255,7 @@
       box-shadow: 0 8px 22px rgba(200, 90, 23, 0.3);
       transition: all 0.2s;
     }
-    .btn-primary:hover {{
+    .btn-primary:hover {
       background: var(--terracotta-hover);
       transform: translateY(-2px);
     }
@@ -287,12 +287,12 @@
       border: 1px solid var(--border-soft);
       box-shadow: var(--shadow-lg);
     }
-    .collage-grid {{
+    .collage-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
-    .collage-item {{
+    .collage-item {
       position: relative;
       border-radius: 14px;
       overflow: hidden;
@@ -419,25 +419,25 @@
       padding: 3px 10px;
       border-radius: 999px;
     }
-    @keyframes slide-left {{
-      from {{ transform: translateX(0); }
-      to   {{ transform: translateX(-50%); }
+    @keyframes slide-left {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .marquee-track {{ animation: none; }
-      .marquee {{ overflow-x: auto; }
+      .marquee-track { animation: none; }
+      .marquee { overflow-x: auto; }
     }
 
     /* Section Generic */
-    section {{
+    section {
       padding: 56px 0;
-    }}
-    .section-head {{
+    }
+    .section-head {
       text-align: center;
       max-width: 680px;
       margin: 0 auto 38px;
-    }}
-    .section-kicker {{
+    }
+    .section-kicker {
       display: inline-block;
       font-size: 0.78rem;
       font-weight: 800;
@@ -445,26 +445,26 @@
       letter-spacing: 0.08em;
       color: var(--terracotta);
       margin-bottom: 8px;
-    }}
-    .section-head h2 {{
+    }
+    .section-head h2 {
       font-size: clamp(1.65rem, 3.2vw, 2.35rem);
       color: var(--pandan-dark);
       margin-bottom: 12px;
-    }}
-    .section-head p {{
+    }
+    .section-head p {
       color: var(--text-muted);
       font-size: 0.98rem;
-    }}
+    }
 
     /* Filter Tabs */
-    .filter-tabs {{
+    .filter-tabs {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
       margin-bottom: 28px;
-    }}
-    .tab-btn {{
+    }
+    .tab-btn {
       background: #FFF;
       border: 1.5px solid var(--border-soft);
       color: var(--text-main);
@@ -474,26 +474,26 @@
       font-weight: 700;
       cursor: pointer;
       transition: all 0.18s;
-    }}
-    .tab-btn.active, .tab-btn:hover {{
+    }
+    .tab-btn.active, .tab-btn:hover {
       background: var(--pandan-dark);
       border-color: var(--pandan-dark);
       color: #FFF;
-    }}
+    }
 
     /* Product Catalog Cards */
-    .menu-grid {{
+    .menu-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 22px;
-    }}
-    @media (min-width: 640px) {{
-      .menu-grid {{ grid-template-columns: repeat(2, 1fr); }}
-    }}
-    @media (min-width: 980px) {{
-      .menu-grid {{ grid-template-columns: repeat(3, 1fr); }}
-    }}
-    .menu-card {{
+    }
+    @media (min-width: 640px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 980px) {
+      .menu-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .menu-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
@@ -502,27 +502,27 @@
       display: flex;
       flex-direction: column;
       transition: transform 0.22s, box-shadow 0.22s;
-    }}
-    .menu-card:hover {{
+    }
+    .menu-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
-    }}
-    .menu-card.hidden {{
+    }
+    .menu-card.hidden {
       display: none;
-    }}
-    .card-img-wrap {{
+    }
+    .card-img-wrap {
       position: relative;
       aspect-ratio: 4 / 3;
       background: #F4ECE0;
       overflow: hidden;
-    }}
-    .card-img-wrap img {{
+    }
+    .card-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-    }}
-    .card-cat {{
+    }
+    .card-cat {
       position: absolute;
       top: 12px;
       left: 12px;
@@ -533,55 +533,55 @@
       padding: 4px 11px;
       border-radius: 999px;
       box-shadow: var(--shadow-sm);
-    }}
-    .card-body {{
+    }
+    .card-body {
       padding: 20px;
       flex: 1;
       display: flex;
       flex-direction: column;
-    }}
-    .card-title {{
+    }
+    .card-title {
       font-size: 1.2rem;
       color: var(--pandan-dark);
       font-weight: 700;
       margin-bottom: 6px;
-    }}
-    .card-desc {{
+    }
+    .card-desc {
       font-size: 0.88rem;
       color: var(--text-muted);
       margin-bottom: 14px;
-    }}
-    .ing-box {{
+    }
+    .ing-box {
       background: var(--bg-warm);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 0.8rem;
       color: var(--text-main);
       margin-bottom: 14px;
-    }}
-    .ing-box strong {{
+    }
+    .ing-box strong {
       color: var(--pandan-dark);
       display: block;
       margin-bottom: 2px;
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-    }}
-    .card-meta {{
+    }
+    .card-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 16px;
-    }}
-    .meta-chip {{
+    }
+    .meta-chip {
       font-size: 0.74rem;
       font-weight: 600;
       background: #F3F4F6;
       color: #374151;
       padding: 3px 9px;
       border-radius: 6px;
-    }}
-    .card-footer {{
+    }
+    .card-footer {
       margin-top: auto;
       padding-top: 14px;
       border-top: 1px dashed var(--border-soft);
@@ -589,18 +589,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-    }}
-    .price-tag strong {{
+    }
+    .price-tag strong {
       display: block;
       font-size: 1.12rem;
       color: var(--terracotta);
       font-weight: 800;
-    }}
-    .price-tag small {{
+    }
+    .price-tag small {
       font-size: 0.74rem;
       color: var(--text-muted);
-    }}
-    .qty-control {{
+    }
+    .qty-control {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -608,8 +608,8 @@
       padding: 4px;
       border-radius: 999px;
       border: 1px solid var(--border-soft);
-    }}
-    .qty-btn {{
+    }
+    .qty-btn {
       width: 30px;
       height: 30px;
       border-radius: 50%;
@@ -624,40 +624,40 @@
       justify-content: center;
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
       transition: background 0.15s;
-    }}
-    .qty-btn:hover {{
+    }
+    .qty-btn:hover {
       background: var(--pandan-dark);
       color: #FFF;
-    }}
-    .qty-val {{
+    }
+    .qty-val {
       min-width: 24px;
       text-align: center;
       font-weight: 800;
       font-size: 0.9rem;
-    }}
+    }
 
     /* Ingredient Transparency & Consumption Guide */
-    .transparency-sec {{
+    .transparency-sec {
       background: var(--bg-warm);
       border-top: 1px solid var(--border-soft);
       border-bottom: 1px solid var(--border-soft);
-    }}
-    .spec-grid {{
+    }
+    .spec-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
-    }}
-    @media (min-width: 768px) {{
-      .spec-grid {{ grid-template-columns: repeat(3, 1fr); }}
-    }}
-    .spec-card {{
+    }
+    @media (min-width: 768px) {
+      .spec-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .spec-card {
       background: #FFF;
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
       padding: 22px;
       box-shadow: var(--shadow-sm);
-    }}
-    .spec-icon {{
+    }
+    .spec-icon {
       width: 42px;
       height: 42px;
       border-radius: 12px;
@@ -669,34 +669,34 @@
       font-size: 1.25rem;
       margin-bottom: 14px;
       font-weight: 800;
-    }}
-    .spec-card h3 {{
+    }
+    .spec-card h3 {
       font-size: 1.12rem;
       color: var(--pandan-dark);
       margin-bottom: 8px;
-    }}
-    .spec-card p, .spec-card li {{
+    }
+    .spec-card p, .spec-card li {
       font-size: 0.88rem;
       color: var(--text-muted);
-    }}
-    .spec-card ul {{
+    }
+    .spec-card ul {
       padding-left: 18px;
       margin-top: 8px;
-    }}
-    .spec-card li {{
+    }
+    .spec-card li {
       margin-bottom: 5px;
-    }}
+    }
 
     /* Bundles & Snack Box Pricing */
-    .bundle-grid {{
+    .bundle-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 22px;
-    }}
-    @media (min-width: 820px) {{
-      .bundle-grid {{ grid-template-columns: repeat(3, 1fr); }}
-    }}
-    .bundle-card {{
+    }
+    @media (min-width: 820px) {
+      .bundle-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .bundle-card {
       background: #FFF;
       border: 1.5px solid var(--border-soft);
       border-radius: var(--radius-lg);
@@ -705,13 +705,13 @@
       flex-direction: column;
       position: relative;
       box-shadow: var(--shadow-sm);
-    }}
-    .bundle-card.popular {{
+    }
+    .bundle-card.popular {
       border-color: var(--terracotta);
       box-shadow: var(--shadow-md);
       background: linear-gradient(180deg, #FFF9F2 0%, #FFFFFF 35%);
-    }}
-    .popular-ribbon {{
+    }
+    .popular-ribbon {
       position: absolute;
       top: -13px;
       left: 50%;
@@ -723,49 +723,49 @@
       padding: 4px 14px;
       border-radius: 999px;
       white-space: nowrap;
-    }}
-    .bundle-name {{
+    }
+    .bundle-name {
       font-size: 1.25rem;
       color: var(--pandan-dark);
       margin-bottom: 4px;
-    }}
-    .bundle-sub {{
+    }
+    .bundle-sub {
       font-size: 0.84rem;
       color: var(--text-muted);
       margin-bottom: 16px;
-    }}
-    .bundle-price {{
+    }
+    .bundle-price {
       font-size: 1.75rem;
       font-weight: 800;
       color: var(--terracotta);
       margin-bottom: 4px;
-    }}
-    .bundle-price span {{
+    }
+    .bundle-price span {
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-muted);
-    }}
-    .bundle-list {{
+    }
+    .bundle-list {
       list-style: none;
       margin: 16px 0 22px;
       flex: 1;
-    }}
-    .bundle-list li {{
+    }
+    .bundle-list li {
       font-size: 0.88rem;
       padding: 7px 0;
       border-bottom: 1px solid #F3ECE1;
       display: flex;
       align-items: flex-start;
       gap: 8px;
-    }}
-    .bundle-list li::before {{
+    }
+    .bundle-list li::before {
       content: "✓";
       color: var(--wa-green);
       font-weight: 800;
-    }}
+    }
 
     /* Legal & Freshness Guarantee Box */
-    .guarantee-box {{
+    .guarantee-box {
       background: var(--pandan-dark);
       color: #ECFDF5;
       border-radius: var(--radius-lg);
@@ -774,39 +774,39 @@
       grid-template-columns: 1fr;
       gap: 24px;
       align-items: center;
-    }}
-    @media (min-width: 820px) {{
-      .guarantee-box {{
+    }
+    @media (min-width: 820px) {
+      .guarantee-box {
         grid-template-columns: 1.3fr 0.7fr;
         padding: 38px 42px;
-      }}
-    }}
-    .guarantee-box h3 {{
+      }
+    }
+    .guarantee-box h3 {
       font-size: 1.55rem;
       color: #FCD34D;
       margin-bottom: 10px;
-    }}
-    .guarantee-box p {{
+    }
+    .guarantee-box p {
       font-size: 0.92rem;
       color: #D1FAE5;
       margin-bottom: 14px;
-    }}
-    .legal-status {{
+    }
+    .legal-status {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
       padding: 18px;
       font-size: 0.84rem;
-    }}
-    .legal-status strong {{
+    }
+    .legal-status strong {
       display: block;
       color: #FCD34D;
       margin-bottom: 6px;
       font-size: 0.9rem;
-    }}
+    }
 
     /* Interactive Order Builder Section */
-    .order-panel {{
+    .order-panel {
       background: #FFF;
       border: 1.5px solid var(--border-soft);
       border-radius: var(--radius-lg);
@@ -814,24 +814,24 @@
       box-shadow: var(--shadow-md);
       max-width: 780px;
       margin: 0 auto;
-    }}
-    .form-grid {{
+    }
+    .form-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
       margin-bottom: 18px;
-    }}
-    @media (min-width: 640px) {{
-      .form-grid {{ grid-template-columns: repeat(2, 1fr); }}
-    }}
-    .form-group label {{
+    }
+    @media (min-width: 640px) {
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .form-group label {
       display: block;
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--pandan-dark);
       margin-bottom: 5px;
-    }}
-    .form-group input, .form-group select, .form-group textarea {{
+    }
+    .form-group input, .form-group select, .form-group textarea {
       width: 100%;
       padding: 11px 14px;
       border-radius: 10px;
@@ -840,37 +840,37 @@
       font-size: 0.92rem;
       background: var(--bg-cream);
       color: var(--text-main);
-    }}
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {{
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
       outline: none;
       border-color: var(--pandan-mid);
       background: #FFF;
-    }}
-    .cart-summary {{
+    }
+    .cart-summary {
       background: var(--bg-warm);
       border-radius: 12px;
       padding: 16px;
       margin-bottom: 18px;
-    }}
-    .cart-items-list {{
+    }
+    .cart-items-list {
       font-size: 0.88rem;
       margin-bottom: 10px;
-    }}
-    .cart-row {{
+    }
+    .cart-row {
       display: flex;
       justify-content: space-between;
       padding: 5px 0;
       border-bottom: 1px dashed var(--border-soft);
-    }}
-    .cart-total {{
+    }
+    .cart-total {
       display: flex;
       justify-content: space-between;
       font-weight: 800;
       font-size: 1.08rem;
       color: var(--pandan-dark);
       padding-top: 8px;
-    }}
-    .btn-wa-full {{
+    }
+    .btn-wa-full {
       width: 100%;
       background: var(--wa-green);
       color: #FFF;
@@ -886,25 +886,25 @@
       gap: 10px;
       box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
       transition: background 0.2s;
-    }}
-    .btn-wa-full:hover {{
+    }
+    .btn-wa-full:hover {
       background: var(--wa-green-hover);
-    }}
+    }
 
     /* FAQ */
-    .faq-list {{
+    .faq-list {
       max-width: 780px;
       margin: 0 auto;
       display: grid;
       gap: 12px;
-    }}
-    details.faq-item {{
+    }
+    details.faq-item {
       background: #FFF;
       border: 1px solid var(--border-soft);
       border-radius: 14px;
       padding: 16px 20px;
-    }}
-    details.faq-item summary {{
+    }
+    details.faq-item summary {
       font-weight: 700;
       color: var(--pandan-dark);
       cursor: pointer;
@@ -913,24 +913,24 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.96rem;
-    }}
-    details.faq-item summary::after {{
+    }
+    details.faq-item summary::after {
       content: "+";
       font-size: 1.25rem;
       color: var(--terracotta);
       font-weight: 800;
-    }}
-    details.faq-item[open] summary::after {{
+    }
+    details.faq-item[open] summary::after {
       content: "−";
-    }}
-    details.faq-item p {{
+    }
+    details.faq-item p {
       margin-top: 10px;
       font-size: 0.88rem;
       color: var(--text-muted);
-    }}
+    }
 
     /* Sticky Bottom Bar */
-    .sticky-bar {{
+    .sticky-bar {
       position: fixed;
       bottom: 0;
       left: 0;
@@ -941,25 +941,25 @@
       border-top: 1px solid var(--border-soft);
       padding: 12px 20px;
       box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.08);
-    }}
-    .sticky-inner {{
+    }
+    .sticky-inner {
       max-width: 1120px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }}
-    .sticky-info strong {{
+    }
+    .sticky-info strong {
       display: block;
       font-size: 0.95rem;
       color: var(--pandan-dark);
-    }}
-    .sticky-info small {{
+    }
+    .sticky-info small {
       font-size: 0.78rem;
       color: var(--text-muted);
-    }}
-    .sticky-btn {{
+    }
+    .sticky-btn {
       background: var(--wa-green);
       color: #FFF;
       border: none;
@@ -970,20 +970,20 @@
       cursor: pointer;
       text-decoration: none;
       white-space: nowrap;
-    }}
+    }
 
-    footer {{
+    footer {
       background: #143326;
       color: #A7F3D0;
       padding: 36px 0;
       font-size: 0.84rem;
       text-align: center;
-    }}
-    footer strong {{
+    }
+    footer strong {
       color: #FFF;
       font-family: 'Fraunces', serif;
       font-size: 1.1rem;
-    }}
+    }
   </style>
 </head>
 <body>
@@ -1531,113 +1531,113 @@
     // Ganti nomor WhatsApp bisnis asli Anda di bawah ini (format internasional tanpa +)
     const DEFAULT_WA_NUMBER = "6281200000000";
 
-    const products = {{
-      klepon: {{ name: "Klepon Pandan Gula Merah", price: 3000, qty: 0 }},
-      pastel: {{ name: "Pastel Renyah Komplit", price: 4000, qty: 0 }},
-      apem:   {{ name: "Apem Gula Aren Slice Almond", price: 4000, qty: 0 }},
-      kueku:  {{ name: "Kue Ku Kacang Hijau Kupas", price: 4000, qty: 0 }},
-      lontong:{{ name: "Lontong Daun Pisang Pulen", price: 3500, qty: 0 }},
-      muffin: {{ name: "Dark Choco Fudge Muffin", price: 6000, qty: 0 }}
-    }};
+    const products = {
+      klepon: { name: "Klepon Pandan Gula Merah", price: 3000, qty: 0 },
+      pastel: { name: "Pastel Renyah Komplit", price: 4000, qty: 0 },
+      apem:   { name: "Apem Gula Aren Slice Almond", price: 4000, qty: 0 },
+      kueku:  { name: "Kue Ku Kacang Hijau Kupas", price: 4000, qty: 0 },
+      lontong:{ name: "Lontong Daun Pisang Pulen", price: 3500, qty: 0 },
+      muffin: { name: "Dark Choco Fudge Muffin", price: 6000, qty: 0 }
+    };
 
     let selectedBundle = null;
     let marqueePaused = false;
 
-    function setMarqueeDir(dir) {{
+    function setMarqueeDir(dir) {
       const track = document.getElementById("marqueeTrack");
       const btnLeft = document.getElementById("btnDirLeft");
       const btnRight = document.getElementById("btnDirRight");
-      if (dir === "right") {{
+      if (dir === "right") {
         track.classList.add("dir-right");
         btnRight.classList.add("active");
         btnLeft.classList.remove("active");
-      }} else {{
+      } else {
         track.classList.remove("dir-right");
         btnLeft.classList.add("active");
         btnRight.classList.remove("active");
-      }}
-    }}
+      }
+    }
 
-    function toggleMarqueePause() {{
+    function toggleMarqueePause() {
       const track = document.getElementById("marqueeTrack");
       const btnPause = document.getElementById("btnPause");
       marqueePaused = !marqueePaused;
-      if (marqueePaused) {{
+      if (marqueePaused) {
         track.classList.add("paused");
         btnPause.textContent = "▶ Lanjut";
         btnPause.classList.add("active");
-      }} else {{
+      } else {
         track.classList.remove("paused");
         btnPause.textContent = "⏸ Jeda";
         btnPause.classList.remove("active");
-      }}
-    }}
+      }
+    }
 
-    function formatRupiah(num) {{
+    function formatRupiah(num) {
       return "Rp " + num.toLocaleString("id-ID");
-    }}
+    }
 
-    function updateQty(key, delta) {{
+    function updateQty(key, delta) {
       products[key].qty = Math.max(0, products[key].qty + delta);
       document.getElementById("qty-" + key).textContent = products[key].qty;
       renderCart();
-    }}
+    }
 
-    function selectBundle(title, price) {{
-      selectedBundle = {{ title, price }};
+    function selectBundle(title, price) {
+      selectedBundle = { title, price };
       renderCart();
-      document.getElementById("form-pesan").scrollIntoView({{ behavior: "smooth" }});
-    }}
+      document.getElementById("form-pesan").scrollIntoView({ behavior: "smooth" });
+    }
 
-    function renderCart() {{
+    function renderCart() {
       const cartList = document.getElementById("cartList");
       let html = "";
       let total = 0;
       let totalItems = 0;
 
-      if (selectedBundle) {{
-        html += `<div class="cart-row"><span><strong>${{selectedBundle.title}}</strong></span><span>${{formatRupiah(selectedBundle.price)}} <button onclick="selectedBundle=null;renderCart()" style="border:none;background:none;color:#C85A17;font-weight:800;cursor:pointer;margin-left:6px;">✕</button></span></div>`;
+      if (selectedBundle) {
+        html += `<div class="cart-row"><span><strong>${selectedBundle.title}</strong></span><span>${formatRupiah(selectedBundle.price)} <button onclick="selectedBundle=null;renderCart()" style="border:none;background:none;color:#C85A17;font-weight:800;cursor:pointer;margin-left:6px;">✕</button></span></div>`;
         total += selectedBundle.price;
         totalItems += 1;
-      }}
+      }
 
-      Object.keys(products).forEach(k => {{
+      Object.keys(products).forEach(k => {
         const p = products[k];
-        if (p.qty > 0) {{
+        if (p.qty > 0) {
           const sub = p.qty * p.price;
           total += sub;
           totalItems += p.qty;
-          html += `<div class="cart-row"><span>${{p.name}} (${{p.qty}}x)</span><span>${{formatRupiah(sub)}}</span></div>`;
-        }}
-      }});
+          html += `<div class="cart-row"><span>${p.name} (${p.qty}x)</span><span>${formatRupiah(sub)}</span></div>`;
+        }
+      });
 
-      if (!html) {{
+      if (!html) {
         cartList.innerHTML = `<div style="color:var(--text-muted); font-style:italic;">Belum ada kue dipilih. Silakan tambah jumlah di katalog atas atau pilih paket bundel.</div>`;
-      }} else {{
+      } else {
         cartList.innerHTML = html;
-      }}
+      }
 
       document.getElementById("cartTotal").textContent = formatRupiah(total);
-      document.getElementById("stickyTotalText").textContent = `${{totalItems}} Item Dipilih • ${{formatRupiah(total)}}`;
-    }}
+      document.getElementById("stickyTotalText").textContent = `${totalItems} Item Dipilih • ${formatRupiah(total)}`;
+    }
 
     // Filter Tabs
-    document.querySelectorAll(".tab-btn").forEach(btn => {{
-      btn.addEventListener("click", () => {{
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const filter = btn.getAttribute("data-filter");
-        document.querySelectorAll(".menu-card").forEach(card => {{
-          if (filter === "all" || card.getAttribute("data-category") === filter) {{
+        document.querySelectorAll(".menu-card").forEach(card => {
+          if (filter === "all" || card.getAttribute("data-category") === filter) {
             card.classList.remove("hidden");
-          }} else {{
+          } else {
             card.classList.add("hidden");
-          }}
-        }});
-      }});
-    }});
+          }
+        });
+      });
+    });
 
-    function sendToWhatsApp() {{
+    function sendToWhatsApp() {
       const name = document.getElementById("custName").value.trim() || "(Belum diisi)";
       const date = document.getElementById("deliveryDate").value.trim() || "(Belum ditentukan)";
       const method = document.getElementById("deliveryMethod").value;
@@ -1647,42 +1647,42 @@
       let lines = [];
       let total = 0;
 
-      if (selectedBundle) {{
-        lines.push(`• ${{selectedBundle.title}} = ${{formatRupiah(selectedBundle.price)}}`);
+      if (selectedBundle) {
+        lines.push(`• ${selectedBundle.title} = ${formatRupiah(selectedBundle.price)}`);
         total += selectedBundle.price;
-      }}
+      }
 
-      Object.keys(products).forEach(k => {{
+      Object.keys(products).forEach(k => {
         const p = products[k];
-        if (p.qty > 0) {{
+        if (p.qty > 0) {
           const sub = p.qty * p.price;
           total += sub;
-          lines.push(`• ${{p.name}} (${{p.qty}} pcs) = ${{formatRupiah(sub)}}`);
-        }}
-      }});
+          lines.push(`• ${p.name} (${p.qty} pcs) = ${formatRupiah(sub)}`);
+        }
+      });
 
-      if (lines.length === 0) {{
+      if (lines.length === 0) {
         lines.push("• (Ingin konsultasi menu & ketersediaan stok kue)");
-      }}
+      }
 
       const message =
 `Halo *Rumah Snack BuErTe*, saya ingin pesan kue tradisional / snack box:
 
-*Nama Pemesan:* ${{name}}
-*Waktu Dibutuhkan:* ${{date}}
-*Metode Ambil/Kirim:* ${{method}}
+*Nama Pemesan:* ${name}
+*Waktu Dibutuhkan:* ${date}
+*Metode Ambil/Kirim:* ${method}
 
 *Rincian Pesanan:*
-${{lines.join("\\n")}}
+${lines.join("\\n")}
 
-*Estimasi Total:* ${{formatRupiah(total)}} *(belum termasuk ongkir)*
-*Alamat & Catatan:* ${{notes}}
+*Estimasi Total:* ${formatRupiah(total)} *(belum termasuk ongkir)*
+*Alamat & Catatan:* ${notes}
 
 Mohon info ketersediaan jadwal & total pastinya ya. Terima kasih!`;
 
-      const url = `https://wa.me/${{rawWa}}?text=${{encodeURIComponent(message)}}`;
+      const url = `https://wa.me/${rawWa}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank");
-    }}
+    }
   </script>
 </body>
 </html>

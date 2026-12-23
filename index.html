@@ -1,28 +1,4 @@
-import os
-print(os.listdir("."))
-import base64, io
-from PIL import Image
-
-files_map = [
-    ("input_file_0.png", "klepon"),
-    ("input_file_1.png", "muffin"),
-    ("input_file_2.png", "pastel"),
-    ("input_file_3.png", "lontong"),
-    ("input_file_4.png", "apem"),
-    ("input_file_5.png", "kueku")
-]
-
-b64_images = {}
-for fname, key in files_map:
-    img = Image.open(fname).convert("RGB")
-    img.thumbnail((820, 820), Image.Resampling.LANCZOS)
-    buf = io.BytesIO()
-    img.save(buf, format="JPEG", quality=82, optimize=True)
-    b64_str = base64.b64encode(buf.getvalue()).decode("utf-8")
-    b64_images[key] = f"data:image/jpeg;base64,{b64_str}"
-    print(f"Encoded {fname} -> {key}: {len(b64_str)//1024} KB")
-
-html_content = f'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />

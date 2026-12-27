@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rumah Snack BuErTe – Kue Tradisional &amp; Snack Box Fresh Made-to-Order</title>
   <meta name="description" content="Aneka kue basah tradisional, banana bread almond, kroket daging/ragout ayam, onde-onde wijen, bolu ketan hitam, lontong daun pisang, kue ku, dan klepon pandan segar." />
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -96,17 +97,14 @@
       text-decoration: none;
       color: var(--pandan-dark);
     }
-    .brand-badge {
-      width: 40px;
-      height: 40px;
+    .brand-logo {
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--pandan-dark), var(--pandan-mid));
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.95rem;
-      display: grid;
-      place-items: center;
+      object-fit: cover;
       flex-shrink: 0;
+      border: 1px solid var(--border-soft);
+      background: #fff;
     }
     .brand-text strong {
       display: block;
@@ -662,7 +660,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <div class="brand-badge">SB</div>
+        <img src="logo.png" alt="Logo Rumah Snack BuErTe" class="brand-logo" />
         <div class="brand-text">
           <strong>Rumah Snack BuErTe</strong>
           <small>Kue Tradisional &amp; Snack Box Rumahan</small>
